@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuốc An Toàn – Kiểm tra SĐT &amp; biển số</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f5f4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuốc An Toàn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--ink:#10231c;--card:#fff;--line:#cfdad4;--ok:#0a7a3d;--okbg:#dff3e6;--warn:#8a5a00;--warnbg:#fff0cc;--bad:#b3141b;--badbg:#fde1e1;--mute:#5b6f66}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1814;--ink:#eaf3ee;--card:#16241e;--line:#2b3d35;--ok:#5fd68c;--okbg:#12361f;--warn:#ffc857;--warnbg:#3a2f0d;--bad:#ff8a8f;--badbg:#411416;--mute:#9bb0a6}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:20px 16px 40px}
+main{max-width:480px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:800;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+label{font-weight:600;display:block;margin-bottom:8px}
+input{width:100%;font:inherit;font-size:1.6rem;font-weight:600;letter-spacing:.04em;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+input:focus{outline:3px solid var(--ink);outline-offset:2px}
+button{width:100%;margin-top:12px;font:inherit;font-size:1.15rem;font-weight:800;padding:16px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:active{transform:scale(.98)}
+#result{margin-top:22px}
+.res{border-radius:18px;padding:22px 18px;border:2px solid}
+.res h2{margin:0 0 6px;font-size:1.7rem;font-weight:800}
+.res p{margin:6px 0 0;font-size:1.05rem}
+.res small{display:block;margin-top:10px;opacity:.85}
+.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.note{margin-top:26px;font-size:.85rem;color:var(--mute);line-height:1.5}
+#status{font-size:.85rem;color:var(--mute);margin-top:14px}
+details{margin-top:28px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px}
+summary{font-weight:800;padding:16px 0;cursor:pointer}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+textarea{width:100%;font:inherit;font-size:1rem;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:90px;resize:vertical}
+#rphone{font-size:1.2rem;padding:12px;background:var(--bg)}
+.sec{background:transparent;color:var(--bad);border:2px solid var(--bad);margin-bottom:16px}
+#rmsg{margin:10px 0 16px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+
+.banner{margin:0 0 20px;border-radius:18px;overflow:hidden;border:2px solid var(--line);line-height:0}
+.banner svg{width:100%;height:auto;display:block}
+.banner text{font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.ride{animation:ride 11s linear infinite}
+.ride.r2{animation-duration:15s;animation-delay:-6s}
+.ride.r3{animation-duration:19s;animation-delay:-12s}
+.bob{animation:bob .5s ease-in-out infinite alternate}
+@keyframes ride{from{transform:translateX(-130px)}to{transform:translateX(500px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+@media (prefers-reduced-motion:reduce){.ride,.bob{animation:none}.ride{transform:translateX(60px)}.ride.r2{transform:translateX(200px)}.ride.r3{transform:translateX(340px)}}
+
+nav{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px;margin:0 0 18px;position:sticky;top:8px;z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font-weight:600;font-size:.98rem;padding:11px 4px;border-radius:10px}
+nav a.on{background:var(--ink);color:var(--bg);font-weight:800}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.1rem}
+.card ol{margin:0;padding-left:20px;line-height:1.6}
+.card p{margin:6px 0;line-height:1.55}
+.link{display:block;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;word-break:break-all}
+.soon{color:var(--mute);font-size:.9rem}
+.mode{display:flex;gap:8px;margin:0 0 16px}
+.mode button{margin:0;flex:1;font-size:1rem;padding:13px 6px;background:var(--card);color:var(--mute);border:2px solid var(--line);font-weight:600}
+.mode button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Menu chính">
+    <a href="#home" data-v="home">Trang chủ</a>
+    <a href="#app" data-v="app">Ứng dụng</a>
+    <a href="#contact" data-v="contact">Liên hệ</a>
+  </nav>
+
+  <section id="v-home" class="view">
+  <div class="mode" role="group" aria-label="Chọn đối tượng sử dụng">
+    <button type="button" data-mode="driver" aria-pressed="true">Tôi là tài xế</button>
+    <button type="button" data-mode="customer" aria-pressed="false">Tôi là khách</button>
+  </div>
+  <h1 id="homeTitle">Kiểm tra số khách</h1>
+  <p class="sub" id="homeSub">Nhập số điện thoại khách trước khi nhận cuốc.</p>
+
+  <div class="banner" role="img" aria-label="Các tài xế xe công nghệ chạy xe máy trên phố">
+  <svg viewBox="0 0 480 170" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffefc9"/></linearGradient>
+      <g id="bike">
+        <g class="bob">
+          <circle cx="14" cy="48" r="11" fill="none" stroke="#1d2430" stroke-width="5"/>
+          <circle cx="76" cy="48" r="11" fill="none" stroke="#1d2430" stroke-width="5"/>
+          <circle cx="14" cy="48" r="3" fill="#9aa5b1"/><circle cx="76" cy="48" r="3" fill="#9aa5b1"/>
+          <path d="M20 40 Q28 30 44 32 L62 34 L70 42 L26 46 Z" fill="#2f3a4a"/>
+          <path d="M64 34 L68 18 M68 18 L60 16 M68 22 L76 48" stroke="#1d2430" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M34 32 L50 42 L48 50" stroke="#2b3a55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="26" y="8" width="17" height="26" rx="7" fill="currentColor" transform="rotate(10 34 21)"/>
+          <path d="M40 16 L65 21" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="41" cy="2" r="8" fill="currentColor"/>
+          <path d="M44 -1 Q52 0 51 6 L44 6 Z" fill="#cfe9ff"/>
+          <rect x="14" y="14" width="13" height="16" rx="4" fill="#e8eef2" transform="rotate(8 20 22)"/>
+        </g>
+      </g>
+    </defs>
+
+    <rect width="480" height="170" fill="url(#sky)"/>
+    <circle cx="410" cy="42" r="22" fill="#fff6dc"/>
+    <g fill="#f0b45a" opacity=".55">
+      <rect x="10" y="70" width="40" height="60"/><rect x="58" y="52" width="32" height="78"/>
+      <rect x="98" y="78" width="46" height="52"/><rect x="152" y="58" width="34" height="72"/>
+      <rect x="196" y="84" width="40" height="46"/><rect x="244" y="48" width="30" height="82"/>
+      <rect x="282" y="72" width="44" height="58"/><rect x="334" y="60" width="34" height="70"/>
+      <rect x="376" y="80" width="46" height="50"/><rect x="430" y="56" width="40" height="74"/>
+    </g>
+    <rect y="128" width="480" height="42" fill="#2a3340"/>
+    <path d="M0 150 H480" stroke="#ffd27a" stroke-width="3" stroke-dasharray="22 16"/>
+
+    <g transform="translate(0 70)"><g class="ride r3" color="#e2552d"><use href="#bike" transform="scale(.8)"/></g></g>
+    <g transform="translate(0 66)"><g class="ride r2" color="#0f9d8a"><use href="#bike"/></g></g>
+    <g transform="translate(0 78)"><g class="ride" color="#2563c9"><use href="#bike" transform="scale(1.1)"/></g></g>
+
+    <g transform="translate(14 12)">
+      <clipPath id="bc"><circle cx="22" cy="22" r="21"/></clipPath>
+      <g clip-path="url(#bc)"><svg x="1" y="1" width="42" height="42" viewBox="4 4 24 24" shape-rendering="crispEdges"><rect x="4" y="4" width="8" height="1" fill="#ffcf70"/><rect x="12" y="4" width="8" height="1" fill="#1d2430"/><rect x="20" y="4" width="3" height="1" fill="#ffcf70"/><rect x="23" y="4" width="5" height="1" fill="#fff6dc"/><rect x="4" y="5" width="7" height="1" fill="#ffcf70"/><rect x="11" y="5" width="1" height="1" fill="#1d2430"/><rect x="12" y="5" width="3" height="1" fill="#ffffff"/><rect x="15" y="5" width="2" height="1" fill="#e2552d"/><rect x="17" y="5" width="3" height="1" fill="#ffffff"/><rect x="20" y="5" width="1" height="1" fill="#1d2430"/><rect x="21" y="5" width="2" height="1" fill="#ffcf70"/><rect x="23" y="5" width="5" height="1" fill="#fff6dc"/><rect x="4" y="6" width="6" height="1" fill="#ffcf70"/><rect x="10" y="6" width="1" height="1" fill="#1d2430"/><rect x="11" y="6" width="4" height="1" fill="#ffffff"/><rect x="15" y="6" width="2" height="1" fill="#e2552d"/><rect x="17" y="6" width="4" height="1" fill="#ffffff"/><rect x="21" y="6" width="1" height="1" fill="#1d2430"/><rect x="22" y="6" width="1" height="1" fill="#ffcf70"/><rect x="23" y="6" width="5" height="1" fill="#fff6dc"/><rect x="4" y="7" width="5" height="1" fill="#ffcf70"/><rect x="9" y="7" width="1" height="1" fill="#1d2430"/><rect x="10" y="7" width="5" height="1" fill="#ffffff"/><rect x="15" y="7" width="2" height="1" fill="#e2552d"/><rect x="17" y="7" width="5" height="1" fill="#ffffff"/><rect x="22" y="7" width="1" height="1" fill="#1d2430"/><rect x="23" y="7" width="5" height="1" fill="#fff6dc"/><rect x="4" y="8" width="4" height="1" fill="#ffcf70"/><rect x="8" y="8" width="1" height="1" fill="#1d2430"/><rect x="9" y="8" width="6" height="1" fill="#ffffff"/><rect x="15" y="8" width="2" height="1" fill="#e2552d"/><rect x="17" y="8" width="6" height="1" fill="#ffffff"/><rect x="23" y="8" width="1" height="1" fill="#1d2430"/><rect x="24" y="8" width="3" height="1" fill="#fff6dc"/><rect x="27" y="8" width="1" height="1" fill="#ffcf70"/><rect x="4" y="9" width="4" height="1" fill="#ffcf70"/><rect x="8" y="9" width="1" height="1" fill="#1d2430"/><rect x="9" y="9" width="2" height="1" fill="#ffffff"/><rect x="11" y="9" width="3" height="1" fill="#4f7cc0"/><rect x="14" y="9" width="7" height="1" fill="#1d3b66"/><rect x="21" y="9" width="2" height="1" fill="#ffffff"/><rect x="23" y="9" width="1" height="1" fill="#1d2430"/><rect x="24" y="9" width="4" height="1" fill="#ffcf70"/><rect x="4" y="10" width="4" height="1" fill="#ffcf70"/><rect x="8" y="10" width="1" height="1" fill="#1d2430"/><rect x="9" y="10" width="1" height="1" fill="#ffffff"/><rect x="10" y="10" width="1" height="1" fill="#1d3b66"/><rect x="11" y="10" width="1" height="1" fill="#4f7cc0"/><rect x="12" y="10" width="10" height="1" fill="#1d3b66"/><rect x="22" y="10" width="1" height="1" fill="#ffffff"/><rect x="23" y="10" width="1" height="1" fill="#1d2430"/><rect x="24" y="10" width="4" height="1" fill="#ffcf70"/><rect x="4" y="11" width="3" height="1" fill="#ffcf70"/><rect x="7" y="11" width="1" height="1" fill="#1d2430"/><rect x="8" y="11" width="2" height="1" fill="#ffffff"/><rect x="10" y="11" width="12" height="1" fill="#1d3b66"/><rect x="22" y="11" width="2" height="1" fill="#ffffff"/><rect x="24" y="11" width="1" height="1" fill="#1d2430"/><rect x="25" y="11" width="3" height="1" fill="#ffcf70"/><rect x="4" y="12" width="4" height="1" fill="#f0b45a"/><rect x="8" y="12" width="1" height="1" fill="#1d2430"/><rect x="9" y="12" width="2" height="1" fill="#ffffff"/><rect x="11" y="12" width="10" height="1" fill="#1d3b66"/><rect x="21" y="12" width="2" height="1" fill="#ffffff"/><rect x="23" y="12" width="1" height="1" fill="#1d2430"/><rect x="24" y="12" width="4" height="1" fill="#ffd98a"/><rect x="4" y="13" width="4" height="1" fill="#f0b45a"/><rect x="8" y="13" width="1" height="1" fill="#1d2430"/><rect x="9" y="13" width="2" height="1" fill="#ffffff"/><rect x="11" y="13" width="10" height="1" fill="#e0a96d"/><rect x="21" y="13" width="2" height="1" fill="#ffffff"/><rect x="23" y="13" width="1" height="1" fill="#1d2430"/><rect x="24" y="13" width="4" height="1" fill="#ffd98a"/><rect x="4" y="14" width="1" height="1" fill="#f0b45a"/><rect x="5" y="14" width="1" height="1" fill="#ffe3a3"/><rect x="6" y="14" width="1" height="1" fill="#f0b45a"/><rect x="7" y="14" width="1" height="1" fill="#ffe3a3"/><rect x="8" y="14" width="1" height="1" fill="#1d2430"/><rect x="9" y="14" width="2" height="1" fill="#ffffff"/><rect x="11" y="14" width="10" height="1" fill="#e0a96d"/><rect x="21" y="14" width="2" height="1" fill="#ffffff"/><rect x="23" y="14" width="1" height="1" fill="#1d2430"/><rect x="24" y="14" width="4" height="1" fill="#f0b45a"/><rect x="4" y="15" width="4" height="1" fill="#f0b45a"/><rect x="8" y="15" width="1" height="1" fill="#ffd98a"/><rect x="9" y="15" width="1" height="1" fill="#1d2430"/><rect x="10" y="15" width="1" height="1" fill="#ffffff"/><rect x="11" y="15" width="2" height="1" fill="#e0a96d"/><rect x="13" y="15" width="1" height="1" fill="#7a4a24"/><rect x="14" y="15" width="4" height="1" fill="#e0a96d"/><rect x="18" y="15" width="1" height="1" fill="#7a4a24"/><rect x="19" y="15" width="2" height="1" fill="#e0a96d"/><rect x="21" y="15" width="1" height="1" fill="#ffffff"/><rect x="22" y="15" width="1" height="1" fill="#1d2430"/><rect x="23" y="15" width="1" height="1" fill="#ffd98a"/><rect x="24" y="15" width="4" height="1" fill="#f0b45a"/><rect x="4" y="16" width="4" height="1" fill="#f0b45a"/><rect x="8" y="16" width="2" height="1" fill="#ffd98a"/><rect x="10" y="16" width="1" height="1" fill="#1d2430"/><rect x="11" y="16" width="3" height="1" fill="#e0a96d"/><rect x="14" y="16" width="4" height="1" fill="#7a4a24"/><rect x="18" y="16" width="3" height="1" fill="#e0a96d"/><rect x="21" y="16" width="1" height="1" fill="#1d2430"/><rect x="22" y="16" width="2" height="1" fill="#ffd98a"/><rect x="24" y="16" width="1" height="1" fill="#f0b45a"/><rect x="25" y="16" width="1" height="1" fill="#ffe3a3"/><rect x="26" y="16" width="1" height="1" fill="#f0b45a"/><rect x="27" y="16" width="1" height="1" fill="#ffe3a3"/><rect x="4" y="17" width="1" height="1" fill="#f0b45a"/><rect x="5" y="17" width="1" height="1" fill="#ffe3a3"/><rect x="6" y="17" width="1" height="1" fill="#f0b45a"/><rect x="7" y="17" width="1" height="1" fill="#ffe3a3"/><rect x="8" y="17" width="3" height="1" fill="#f0b45a"/><rect x="11" y="17" width="1" height="1" fill="#1d2430"/><rect x="12" y="17" width="8" height="1" fill="#e0a96d"/><rect x="20" y="17" width="1" height="1" fill="#1d2430"/><rect x="21" y="17" width="3" height="1" fill="#ffd98a"/><rect x="24" y="17" width="4" height="1" fill="#f0b45a"/><rect x="4" y="18" width="6" height="1" fill="#f0b45a"/><rect x="10" y="18" width="12" height="1" fill="#1d2430"/><rect x="22" y="18" width="6" height="1" fill="#f0b45a"/><rect x="4" y="19" width="5" height="1" fill="#f0b45a"/><rect x="9" y="19" width="1" height="1" fill="#1d2430"/><rect x="10" y="19" width="3" height="1" fill="#e2552d"/><rect x="13" y="19" width="6" height="1" fill="#fff3d6"/><rect x="19" y="19" width="3" height="1" fill="#e2552d"/><rect x="22" y="19" width="1" height="1" fill="#1d2430"/><rect x="23" y="19" width="2" height="1" fill="#f0b45a"/><rect x="25" y="19" width="1" height="1" fill="#ffe3a3"/><rect x="26" y="19" width="1" height="1" fill="#f0b45a"/><rect x="27" y="19" width="1" height="1" fill="#ffe3a3"/><rect x="4" y="20" width="1" height="1" fill="#f0b45a"/><rect x="5" y="20" width="1" height="1" fill="#ffe3a3"/><rect x="6" y="20" width="1" height="1" fill="#f0b45a"/><rect x="7" y="20" width="1" height="1" fill="#ffe3a3"/><rect x="8" y="20" width="1" height="1" fill="#f0b45a"/><rect x="9" y="20" width="1" height="1" fill="#1d2430"/><rect x="10" y="20" width="4" height="1" fill="#e2552d"/><rect x="14" y="20" width="4" height="1" fill="#fff3d6"/><rect x="18" y="20" width="4" height="1" fill="#e2552d"/><rect x="22" y="20" width="1" height="1" fill="#1d2430"/><rect x="23" y="20" width="1" height="1" fill="#ffe3a3"/><rect x="24" y="20" width="4" height="1" fill="#f0b45a"/><rect x="4" y="21" width="4" height="1" fill="#f0b45a"/><rect x="8" y="21" width="1" height="1" fill="#1d2430"/><rect x="9" y="21" width="6" height="1" fill="#e2552d"/><rect x="15" y="21" width="2" height="1" fill="#fff3d6"/><rect x="17" y="21" width="6" height="1" fill="#e2552d"/><rect x="23" y="21" width="1" height="1" fill="#1d2430"/><rect x="24" y="21" width="4" height="1" fill="#f0b45a"/><rect x="4" y="22" width="4" height="1" fill="#f0b45a"/><rect x="8" y="22" width="1" height="1" fill="#1d2430"/><rect x="9" y="22" width="14" height="1" fill="#e2552d"/><rect x="23" y="22" width="1" height="1" fill="#1d2430"/><rect x="24" y="22" width="1" height="1" fill="#f0b45a"/><rect x="25" y="22" width="1" height="1" fill="#ffe3a3"/><rect x="26" y="22" width="1" height="1" fill="#f0b45a"/><rect x="27" y="22" width="1" height="1" fill="#ffe3a3"/><rect x="4" y="23" width="1" height="1" fill="#f0b45a"/><rect x="5" y="23" width="1" height="1" fill="#ffe3a3"/><rect x="6" y="23" width="1" height="1" fill="#f0b45a"/><rect x="7" y="23" width="1" height="1" fill="#1d2430"/><rect x="8" y="23" width="2" height="1" fill="#e2552d"/><rect x="10" y="23" width="1" height="1" fill="#ffd27a"/><rect x="11" y="23" width="10" height="1" fill="#e2552d"/><rect x="21" y="23" width="1" height="1" fill="#ffd27a"/><rect x="22" y="23" width="2" height="1" fill="#e2552d"/><rect x="24" y="23" width="1" height="1" fill="#1d2430"/><rect x="25" y="23" width="3" height="1" fill="#f0b45a"/><rect x="4" y="24" width="2" height="1" fill="#f0b45a"/><rect x="6" y="24" width="1" height="1" fill="#1d2430"/><rect x="7" y="24" width="3" height="1" fill="#e2552d"/><rect x="10" y="24" width="1" height="1" fill="#ffd27a"/><rect x="11" y="24" width="10" height="1" fill="#e2552d"/><rect x="21" y="24" width="1" height="1" fill="#ffd27a"/><rect x="22" y="24" width="3" height="1" fill="#e2552d"/><rect x="25" y="24" width="1" height="1" fill="#1d2430"/><rect x="26" y="24" width="2" height="1" fill="#f0b45a"/><rect x="4" y="25" width="2" height="1" fill="#f0b45a"/><rect x="6" y="25" width="1" height="1" fill="#1d2430"/><rect x="7" y="25" width="3" height="1" fill="#e2552d"/><rect x="10" y="25" width="1" height="1" fill="#ffd27a"/><rect x="11" y="25" width="10" height="1" fill="#e2552d"/><rect x="21" y="25" width="1" height="1" fill="#ffd27a"/><rect x="22" y="25" width="3" height="1" fill="#e2552d"/><rect x="25" y="25" width="1" height="1" fill="#1d2430"/><rect x="26" y="25" width="1" height="1" fill="#f0b45a"/><rect x="27" y="25" width="1" height="1" fill="#ffe3a3"/><rect x="4" y="26" width="1" height="1" fill="#f0b45a"/><rect x="5" y="26" width="1" height="1" fill="#1d2430"/><rect x="6" y="26" width="4" height="1" fill="#e2552d"/><rect x="10" y="26" width="1" height="1" fill="#ffd27a"/><rect x="11" y="26" width="10" height="1" fill="#e2552d"/><rect x="21" y="26" width="1" height="1" fill="#ffd27a"/><rect x="22" y="26" width="4" height="1" fill="#e2552d"/><rect x="26" y="26" width="1" height="1" fill="#1d2430"/><rect x="27" y="26" width="1" height="1" fill="#f0b45a"/><rect x="4" y="27" width="1" height="1" fill="#1d2430"/><rect x="5" y="27" width="5" height="1" fill="#e2552d"/><rect x="10" y="27" width="1" height="1" fill="#ffd27a"/><rect x="11" y="27" width="10" height="1" fill="#e2552d"/><rect x="21" y="27" width="1" height="1" fill="#ffd27a"/><rect x="22" y="27" width="5" height="1" fill="#e2552d"/><rect x="27" y="27" width="1" height="1" fill="#1d2430"/></svg></g>
+      <circle cx="22" cy="22" r="21" fill="none" stroke="#0f5f4a" stroke-width="2"/>
+    </g>
+    <text id="bannerTitle" x="68" y="32" font-size="17.5" font-weight="800" fill="#10231c">Chuyến xe an toàn, tiền về trọn vẹn</text>
+    <text id="bannerSub" x="68" y="52" font-size="12.5" font-weight="600" fill="#4a3a14">Kiểm tra số khách trước khi nhận chuyến</text>
+  </svg>
+  </div>
+
+
+  <label for="phone" id="lbl">Số điện thoại khách</label>
+  <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="09xx xxx xxx">
+  <button id="btn" type="button">Kiểm tra</button>
+
+  <div id="result" aria-live="polite"></div>
+  <details id="report">
+    <summary id="rsum">Báo cáo số nghi lừa đảo</summary>
+    <label for="rphone" id="rlbl">Số điện thoại</label>
+    <input id="rphone" type="tel" inputmode="tel" autocomplete="off" placeholder="09xx xxx xxx">
+    <label for="rnote" style="margin-top:12px">Chuyện gì đã xảy ra?</label>
+    <textarea id="rnote" maxlength="300" placeholder="Ví dụ: đặt cuốc rồi bắt chuyển tiền cọc trước"></textarea>
+    <input class="hp" id="rweb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="rbtn" type="button" class="sec">Gửi báo cáo</button>
+    <div id="rmsg" aria-live="polite"></div>
+  </details>
+
+  <div id="status">Đang tải dữ liệu…</div>
+
+  <p class="note" id="noteTxt">Kết quả chỉ mang tính tham khảo, dựa trên báo cáo của tài xế. Không có trong danh sách không có nghĩa là an toàn tuyệt đối.</p>
+  </section>
+
+  <section id="v-app" class="view">
+    <h1>Ứng dụng</h1>
+    <p class="sub">Cài về màn hình điện thoại để mở nhanh như app thật.</p>
+    <div class="card" id="installCard" style="display:none">
+      <h3>Cài đặt nhanh</h3>
+      <p>Bấm nút dưới để thêm ứng dụng vào màn hình chính.</p>
+      <button id="installBtn" type="button">Cài ứng dụng</button>
+    </div>
+    <div class="card" id="installedCard" style="display:none">
+      <h3>Đã cài đặt</h3>
+      <p>Bạn đang dùng ứng dụng từ màn hình chính.</p>
+    </div>
+    <div class="card">
+      <h3>Điện thoại Android (Chrome)</h3>
+      <ol>
+        <li>Mở trang này bằng Chrome.</li>
+        <li>Bấm nút ⋮ ở góc trên bên phải.</li>
+        <li>Chọn <b>Thêm vào màn hình chính</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>iPhone (Safari)</h3>
+      <ol>
+        <li>Mở trang này bằng Safari.</li>
+        <li>Bấm nút Chia sẻ (hình ô vuông có mũi tên).</li>
+        <li>Chọn <b>Thêm vào MH chính</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Google Play</h3>
+      <p class="soon">Bản trên Google Play sẽ sớm ra mắt.</p>
+    </div>
+  </section>
+
+  <section id="v-contact" class="view">
+    <h1>Liên hệ</h1>
+    <p class="sub">Góp ý, báo lỗi hoặc đề nghị gỡ số điện thoại, biển số.</p>
+    <div class="card">
+      <h3>Kênh liên hệ</h3>
+      <div id="contactList"></div>
+    </div>
+    <div class="card">
+      <h3>Đề nghị gỡ thông tin</h3>
+      <p>Nếu số điện thoại hoặc biển số của bạn bị báo cáo nhầm, hãy gửi thông tin đó cùng lý do qua kênh trên. Chúng tôi sẽ xem xét và phản hồi.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ====== CẤU HÌNH ======
+   Có 2 danh sách riêng, mỗi danh sách là 1 Google Sheet (hoặc 1 tab) đã "Xuất bản lên web" dạng CSV.
+
+   1) Danh sách cho TÀI XẾ (số điện thoại khách có vấn đề). Cột:
+      sdt | muc_do | ghi_chu | so_bao_cao
+   2) Danh sách cho KHÁCH (tài xế/xe có vấn đề). Cột:
+      sdt | bien_so | muc_do | ghi_chu | so_bao_cao
+      (mỗi dòng điền sdt, hoặc bien_so, hoặc cả hai)
+
+   muc_do: cao / trung binh / thap
+*/
+const SHEET_CSV_URL       = "";   // danh sách cho tài xế
+const SHEET_CSV_URL_KHACH = "";   // danh sách cho khách
+
+/* Link Web App của Google Apps Script (dạng https://script.google.com/macros/s/.../exec) */
+const REPORT_URL = "";
+
+// Dữ liệu mẫu khi chưa dán link (chỉ để thử)
+const DEMO_DRIVER = `sdt,muc_do,ghi_chu,so_bao_cao
+0900000001,cao,Đặt cuốc rồi bắt chuyển tiền cọc trước,12
+0900000002,trung binh,Hủy cuốc liên tục sau khi tài xế đến,4
+0900000003,thap,Từng bị báo cáo 1 lần,1`;
+const DEMO_CUSTOMER = `sdt,bien_so,muc_do,ghi_chu,so_bao_cao
+0911111111,59X1-123.45,cao,Chạy khác biển số đăng ký trên ứng dụng,6
+,51F-678.90,trung binh,Đòi thêm tiền ngoài cước,3
+0922222222,,thap,Thái độ không tốt,1`;
+
+const SOURCES = {
+  driver:   {url:SHEET_CSV_URL,       demo:DEMO_DRIVER,   cache:"csvCache_v1"},
+  customer: {url:SHEET_CSV_URL_KHACH, demo:DEMO_CUSTOMER, cache:"csvCache_khach_v1"}
+};
+const TEXT = {
+  driver:{
+    title:"Kiểm tra số khách", sub:"Nhập số điện thoại khách trước khi nhận cuốc.",
+    label:"Số điện thoại khách", ph:"09xx xxx xxx", type:"tel", im:"tel",
+    bannerTitle:"Chuyến xe an toàn, tiền về trọn vẹn",
+    banner:"Kiểm tra số khách trước khi nhận chuyến",
+    rsum:"Báo cáo số nghi lừa đảo", rlbl:"Số điện thoại",
+    rph:"Ví dụ: đặt cuốc rồi bắt chuyển tiền cọc trước",
+    note:"Kết quả chỉ mang tính tham khảo, dựa trên báo cáo của tài xế. Không có trong danh sách không có nghĩa là an toàn tuyệt đối.",
+    hitNote:"Có tài xế đã báo cáo số này.",
+    unit:"số"
+  },
+  customer:{
+    title:"Kiểm tra tài xế", sub:"Nhập số điện thoại hoặc biển số xe của tài xế trước khi lên xe.",
+    label:"Số điện thoại hoặc biển số xe", ph:"SĐT hoặc biển số", type:"text", im:"text",
+    bannerTitle:"Chuyến xe an toàn",
+    banner:"Kiểm tra tài xế trước khi lên xe",
+    rsum:"Báo cáo tài xế/xe có vấn đề", rlbl:"Số điện thoại hoặc biển số xe",
+    rph:"Ví dụ: xe chạy khác biển số, đòi thêm tiền ngoài cước",
+    note:"Kết quả chỉ mang tính tham khảo, dựa trên báo cáo của khách hàng. Không có trong danh sách không có nghĩa là an toàn tuyệt đối.",
+    hitNote:"Có khách hàng đã báo cáo tài xế/xe này.",
+    unit:"tài xế/xe"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const dbs = {driver:null, customer:null};
+const loading = {driver:false, customer:false};
+const statusText = {driver:"", customer:""};
+let mode = "driver";
+try{
+  const q = new URLSearchParams(location.search).get("m");
+  const saved = localStorage.getItem("mode");
+  mode = (q==="khach"||q==="customer") ? "customer" : (q==="taixe"||q==="driver") ? "driver" : (saved==="customer"?"customer":"driver");
+}catch(e){}
+
+function normalize(s){
+  let d = String(s||"").replace(/\D/g,"");
+  if (d.startsWith("84")) d = "0" + d.slice(2);
+  if (d.length === 9 && !d.startsWith("0")) d = "0" + d;
+  return d;
+}
+function normPlate(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"D").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+const hasLetter = s => /[A-Za-zĐđ]/.test(s);
+function stripAccents(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase().trim();
+}
+function parseCSV(text){
+  const rows=[]; let row=[], cur="", q=false;
+  for (let i=0;i<text.length;i++){
+    const c=text[i];
+    if (q){
+      if (c=='"'){ if (text[i+1]=='"'){cur+='"';i++;} else q=false; }
+      else cur+=c;
+    } else if (c=='"') q=true;
+    else if (c==","){ row.push(cur); cur=""; }
+    else if (c=="\n"||c=="\r"){
+      if (c=="\r" && text[i+1]=="\n") i++;
+      row.push(cur); cur=""; if (row.some(x=>x.trim()!=="")) rows.push(row); row=[];
+    } else cur+=c;
+  }
+  row.push(cur); if (row.some(x=>x.trim()!=="")) rows.push(row);
+  return rows;
+}
+// Khóa tra cứu: "p:<sdt>" cho số điện thoại, "b:<biển số>" cho biển số
+function buildDB(csv){
+  const rows = parseCSV(csv);
+  const head = rows.shift().map(h=>stripAccents(h));
+  const idx = n => head.indexOf(n);
+  const iS=idx("sdt"), iB=idx("bien_so"), iM=idx("muc_do"), iN=idx("ghi_chu"), iC=idx("so_bao_cao");
+  const m = new Map(); let n = 0;
+  rows.forEach(r=>{
+    const p = iS>=0 ? normalize(r[iS]) : "";
+    const b = iB>=0 ? normPlate(r[iB]) : "";
+    if (!p && !b) return;
+    const rec = {level:stripAccents(r[iM]), note:(r[iN]||"").trim(), count:parseInt(r[iC])||0};
+    if (p) m.set("p:"+p, rec);
+    if (b) m.set("b:"+b, rec);
+    n++;
+  });
+  m.n = n;
+  return m;
+}
+
+function setStatus(m,t){ statusText[m]=t; if (mode===m) $("status").textContent = t; }
+async function load(m){
+  const src = SOURCES[m], unit = TEXT[m].unit;
+  if (!src.url){
+    dbs[m] = buildDB(src.demo);
+    setStatus(m,"Đang dùng dữ liệu mẫu (chưa cấu hình Google Sheets).");
+    return;
+  }
+  // 1) Hiện ngay bằng dữ liệu đã lưu trong máy (nếu có)
+  let hadCache = false;
+  try{
+    const c = JSON.parse(localStorage.getItem(src.cache)||"null");
+    if (c && c.csv){
+      dbs[m] = buildDB(c.csv); hadCache = true;
+      setStatus(m,"Đã tải " + dbs[m].n + " " + unit + " (đang cập nhật bản mới…)");
+    }
+  }catch(e){}
+  // 2) Tải bản mới ở nền
+  try{
+    const r = await fetch(src.url, {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP "+r.status);
+    const csv = await r.text();
+    dbs[m] = buildDB(csv);
+    try{ localStorage.setItem(src.cache, JSON.stringify({t:Date.now(), csv})); }catch(e){}
+    setStatus(m,"Đã tải " + dbs[m].n + " " + unit + " trong danh sách.");
+  }catch(e){
+    setStatus(m, hadCache
+      ? "Đang dùng dữ liệu đã lưu (" + dbs[m].n + " " + unit + "), không cập nhật được bản mới."
+      : "Không tải được dữ liệu. Kiểm tra mạng hoặc link Google Sheets.");
+  }
+}
+function loadOnce(m){
+  if (loading[m]) return;
+  loading[m] = true;
+  load(m).finally(()=>{ loading[m] = false; });
+}
+
+function show(cls,title,msg,extra){
+  $("result").innerHTML = `<div class="res ${cls}"><h2>${title}</h2><p>${msg}</p>${extra?`<small>${extra}</small>`:""}</div>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function check(){
+  const raw = $("phone").value.trim();
+  const db = dbs[mode];
+  let key = "", what = "";
+  if (mode === "driver"){
+    const p = normalize(raw);
+    if (p.length < 9 || p.length > 11){ show("warn","Số chưa đúng","Nhập đủ 10 số điện thoại."); return; }
+    key = "p:"+p;
+  } else {
+    if (!raw){ show("warn","Chưa nhập","Nhập số điện thoại hoặc biển số xe."); return; }
+    if (hasLetter(raw)){
+      const b = normPlate(raw);
+      if (b.length < 5 || b.length > 10 || !/\d/.test(b)){ show("warn","Biển số chưa đúng","Ví dụ: 59X1-123.45 hoặc 51F-678.90."); return; }
+      key = "b:"+b; what = "Biển số: " + esc(raw.toUpperCase());
+    } else {
+      const p = normalize(raw);
+      if (p.length < 9 || p.length > 11){ show("warn","Số chưa đúng","Nhập đủ 10 số điện thoại."); return; }
+      key = "p:"+p; what = "Số điện thoại: " + esc(raw);
+    }
+  }
+  if (!db){ show("warn","Đang tải dữ liệu","Vui lòng chờ vài giây rồi bấm kiểm tra lại."); return; }
+  const hit = db.get(key);
+  if (!hit){
+    if (mode === "driver") show("ok","Chưa có báo cáo","Số này chưa có trong danh sách nghi lừa đảo."," Vẫn nên cẩn thận nếu khách yêu cầu chuyển tiền trước.");
+    else show("ok","Chưa có báo cáo","Thông tin này chưa có trong danh sách.","Vẫn nên đối chiếu tên, ảnh và biển số tài xế trên ứng dụng gọi xe trước khi lên xe." + (what?"<br>"+what:""));
+    return;
+  }
+  const extra = [hit.count?`${hit.count} lượt báo cáo`:"", what].filter(Boolean).join(" · ");
+  const note = hit.note ? esc(hit.note) : TEXT[mode].hitNote;
+  if (hit.level.startsWith("cao")) show("bad","NGUY CƠ CAO",note,extra);
+  else if (hit.level.startsWith("trung")) show("warn","CẨN THẬN",note,extra);
+  else show("warn","Có báo cáo nhẹ",note,extra);
+}
+$("btn").addEventListener("click",check);
+$("phone").addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+
+function applyMode(m, fromUser){
+  mode = m;
+  try{ localStorage.setItem("mode", m); }catch(e){}
+  const t = TEXT[m];
+  document.querySelectorAll(".mode button").forEach(b=>{
+    const on = b.dataset.mode === m;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  $("homeTitle").textContent = t.title;
+  $("homeSub").textContent = t.sub;
+  $("lbl").textContent = t.label;
+  $("bannerTitle").textContent = t.bannerTitle;
+  $("bannerSub").textContent = t.banner;
+  $("rsum").textContent = t.rsum;
+  $("rlbl").textContent = t.rlbl;
+  $("rnote").placeholder = t.rph;
+  $("noteTxt").textContent = t.note;
+  ["phone","rphone"].forEach(id=>{
+    const el = $(id);
+    el.type = t.type; el.setAttribute("inputmode", t.im); el.placeholder = t.ph;
+    if (fromUser) el.value = "";
+  });
+  if (fromUser){ $("result").innerHTML = ""; $("rmsg").textContent = ""; $("rnote").value = ""; }
+  $("status").textContent = statusText[m] || "Đang tải dữ liệu…";
+  loadOnce(m);
+}
+document.querySelectorAll(".mode button").forEach(b=>b.addEventListener("click",()=>{ if (b.dataset.mode!==mode) applyMode(b.dataset.mode,true); }));
+
+async function sendReport(){
+  const msg = $("rmsg"), note = $("rnote").value.trim(), raw = $("rphone").value.trim();
+  if ($("rweb").value) return; // chống bot
+  let payload = {loai: mode==="customer" ? "khach" : "taixe", ghi_chu: note};
+  if (mode === "driver"){
+    const p = normalize(raw);
+    if (p.length < 9 || p.length > 11){ msg.textContent = "Nhập đủ số điện thoại."; return; }
+    payload.sdt = p;
+  } else {
+    if (hasLetter(raw)){
+      const b = normPlate(raw);
+      if (b.length < 5 || b.length > 10 || !/\d/.test(b)){ msg.textContent = "Biển số chưa đúng. Ví dụ: 59X1-123.45"; return; }
+      payload.bien_so = b;
+    } else {
+      const p = normalize(raw);
+      if (p.length < 9 || p.length > 11){ msg.textContent = "Nhập đủ số điện thoại hoặc biển số xe."; return; }
+      payload.sdt = p;
+    }
+  }
+  if (note.length < 5){ msg.textContent = "Mô tả ngắn gọn chuyện đã xảy ra."; return; }
+  if (!REPORT_URL){ msg.textContent = "Chưa cấu hình link gửi báo cáo."; return; }
+  let last = 0; try{ last = +localStorage.getItem("lastReport")||0; }catch(e){}
+  if (Date.now()-last < 30000){ msg.textContent = "Vui lòng chờ 30 giây rồi gửi tiếp."; return; }
+  $("rbtn").disabled = true; msg.textContent = "Đang gửi…";
+  try{
+    await fetch(REPORT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    try{ localStorage.setItem("lastReport",Date.now()); }catch(e){}
+    msg.textContent = "Đã gửi. Cảm ơn bạn, báo cáo sẽ được xem xét trước khi đưa vào danh sách.";
+    $("rphone").value=""; $("rnote").value="";
+  }catch(e){ msg.textContent = "Gửi không được. Kiểm tra mạng rồi thử lại."; }
+  $("rbtn").disabled = false;
+}
+$("rbtn").addEventListener("click",sendReport);
+
+/* ====== THÔNG TIN LIÊN HỆ: điền vào đây, để trống thì không hiện ====== */
+const CONTACT = {
+  email: "",   // ví dụ: "lienhe@cuocantoan.vn"
+  zalo:  "",   // ví dụ: "0900000000"
+  phone: ""    // ví dụ: "0900000000"
+};
+
+function renderContact(){
+  const box = $("contactList"); box.innerHTML = "";
+  const items = [];
+  if (CONTACT.email) items.push(["Email: "+CONTACT.email, "mailto:"+CONTACT.email]);
+  if (CONTACT.zalo)  items.push(["Zalo: "+CONTACT.zalo, "https://zalo.me/"+CONTACT.zalo.replace(/\D/g,"")]);
+  if (CONTACT.phone) items.push(["Gọi: "+CONTACT.phone, "tel:"+CONTACT.phone.replace(/\D/g,"")]);
+  if (!items.length){ box.innerHTML = '<p class="soon">Thông tin liên hệ đang được cập nhật.</p>'; return; }
+  items.forEach(([t,h])=>{
+    const a = document.createElement("a");
+    a.className = "link"; a.href = h; a.textContent = t;
+    if (h.startsWith("http")){ a.target="_blank"; a.rel="noopener"; }
+    box.appendChild(a);
+  });
+}
+function route(){
+  const v = (location.hash||"#home").slice(1);
+  const name = ["home","app","contact"].includes(v) ? v : "home";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+name));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.v===name));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+let deferredPrompt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+function updateInstallUI(){
+  $("installedCard").style.display = isStandalone() ? "block" : "none";
+  $("installCard").style.display = (!isStandalone() && deferredPrompt) ? "block" : "none";
+}
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt = e; updateInstallUI(); });
+window.addEventListener("appinstalled",()=>{ deferredPrompt = null; updateInstallUI(); });
+$("installBtn").addEventListener("click",async()=>{
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  try{ await deferredPrompt.userChoice; }catch(e){}
+  deferredPrompt = null; updateInstallUI();
+});
+updateInstallUI();
+renderContact(); route();
+applyMode(mode);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
