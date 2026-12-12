@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chuyến Xe An Toàn – Kiểm tra SĐT &amp; biển số</title>
+<title>Cuốc An Toàn – Kiểm tra SĐT &amp; biển số</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f5f4a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chuyến Xe An Toàn >
+<meta name="apple-mobile-web-app-title" content="Cuốc An Toàn">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -69,6 +69,9 @@ nav a.on{background:var(--ink);color:var(--bg);font-weight:800}
 .card p{margin:6px 0;line-height:1.55}
 .link{display:block;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;word-break:break-all}
 .soon{color:var(--mute);font-size:.9rem}
+.card ul{margin:6px 0;padding-left:20px;line-height:1.6}
+.card a,.note a{color:var(--ink);font-weight:600}
+.consent{font-size:.85rem;color:var(--mute);margin:10px 0 0;line-height:1.45}
 .mode{display:flex;gap:8px;margin:0 0 16px}
 .mode button{margin:0;flex:1;font-size:1rem;padding:13px 6px;background:var(--card);color:var(--mute);border:2px solid var(--line);font-weight:600}
 .mode button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}
@@ -151,11 +154,13 @@ nav a.on{background:var(--ink);color:var(--bg);font-weight:800}
     <textarea id="rnote" maxlength="300" placeholder="Ví dụ: đặt cuốc rồi bắt chuyển tiền cọc trước"></textarea>
     <input class="hp" id="rweb" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button id="rbtn" type="button" class="sec">Gửi báo cáo</button>
+    <p class="consent">Bằng việc gửi, bạn xác nhận thông tin đúng theo hiểu biết của mình và đồng ý với <a href="#policy">Chính sách &amp; điều khoản</a>.</p>
     <div id="rmsg" aria-live="polite"></div>
   </details>
 
   <div id="status">Đang tải dữ liệu…</div>
 
+  <p class="note"><a href="#policy">Chính sách bảo mật &amp; điều khoản</a></p>
   <p class="note" id="noteTxt">Kết quả chỉ mang tính tham khảo, dựa trên báo cáo của tài xế. Không có trong danh sách không có nghĩa là an toàn tuyệt đối.</p>
   </section>
 
@@ -202,8 +207,70 @@ nav a.on{background:var(--ink);color:var(--bg);font-weight:800}
     </div>
     <div class="card">
       <h3>Đề nghị gỡ thông tin</h3>
+      <p><a href="#policy">Xem chính sách bảo mật &amp; điều khoản</a></p>
       <p>Nếu số điện thoại hoặc biển số của bạn bị báo cáo nhầm, hãy gửi thông tin đó cùng lý do qua kênh trên. Chúng tôi sẽ xem xét và phản hồi.</p>
     </div>
+  </section>
+  <section id="v-policy" class="view">
+    <h1>Chính sách bảo mật &amp; điều khoản</h1>
+    <p class="sub">Cập nhật lần cuối: tháng 12/2026</p>
+
+    <div class="card">
+      <h3>1. Ứng dụng này là gì</h3>
+      <p>Chuyến Xe An Toàn là công cụ để tài xế xe công nghệ và khách đi xe tham khảo các báo cáo của người dùng về số điện thoại hoặc biển số xe có dấu hiệu bất thường (ví dụ bị nghi lừa đảo). Đây là thông tin tham khảo từ cộng đồng, <b>không phải kết luận pháp lý</b> và không phải đánh giá của cơ quan chức năng.</p>
+    </div>
+
+    <div class="card">
+      <h3>2. Dữ liệu chúng tôi xử lý</h3>
+      <ul>
+        <li><b>Danh sách tra cứu:</b> số điện thoại hoặc biển số xe, mức độ cảnh báo, mô tả ngắn và số lượt báo cáo.</li>
+        <li><b>Báo cáo bạn gửi:</b> số điện thoại hoặc biển số xe bị báo cáo, mô tả bạn nhập và thời điểm gửi. Chúng tôi <b>không yêu cầu</b> tên, tài khoản hay số điện thoại của người gửi báo cáo.</li>
+        <li><b>Trên máy của bạn:</b> trang lưu tạm danh sách tra cứu, lựa chọn chế độ (tài xế/khách) và thời điểm gửi báo cáo gần nhất để chạy nhanh và dùng được khi mạng yếu. Dữ liệu này nằm trong trình duyệt, bạn có thể xóa bất cứ lúc nào.</li>
+        <li>Số bạn nhập vào ô tra cứu chỉ được so khớp ngay trên máy bạn, không gửi đi.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Mục đích sử dụng</h3>
+      <p>Dữ liệu chỉ dùng để giúp người dùng nhận biết rủi ro khi nhận hoặc đi chuyến xe. Chúng tôi không bán, trao đổi hay cho thuê danh sách này, và không dùng vào mục đích quảng cáo cá nhân hóa.</p>
+    </div>
+
+    <div class="card">
+      <h3>4. Tiêu chí đưa thông tin vào danh sách</h3>
+      <ul>
+        <li>Báo cáo mới chỉ được lưu riêng để xem xét, chưa hiển thị ngay.</li>
+        <li>Thông tin chỉ được đưa vào danh sách tra cứu khi có căn cứ đủ tin cậy (ví dụ nhiều báo cáo từ những người khác nhau hoặc có bằng chứng).</li>
+        <li>Chúng tôi không ghi họ tên, địa chỉ, ảnh hay thông tin nhạy cảm khác của người bị báo cáo.</li>
+        <li>Thông tin cũ hoặc đã bị phản đối có thể được xem xét và gỡ bỏ.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5. Lưu trữ và bảo mật</h3>
+      <p>Dữ liệu được lưu trên Google Sheets và Google Apps Script, nên được xử lý trên hạ tầng của Google, có thể đặt ở nước ngoài. Chúng tôi giới hạn quyền truy cập vào tài khoản quản trị và chỉ công khai phần danh sách tra cứu đã duyệt, không công khai các báo cáo chưa duyệt.</p>
+    </div>
+
+    <div class="card">
+      <h3>6. Quyền của bạn và đề nghị gỡ thông tin</h3>
+      <p>Nếu số điện thoại hoặc biển số của bạn có trong danh sách và bạn cho rằng thông tin sai, bạn có quyền yêu cầu xem, chỉnh sửa hoặc xóa. Hãy liên hệ qua mục <a href="#contact">Liên hệ</a>, nêu rõ số hoặc biển số và lý do. Chúng tôi sẽ xem xét và phản hồi trong thời hạn theo quy định pháp luật về bảo vệ dữ liệu cá nhân.</p>
+    </div>
+
+    <div class="card">
+      <h3>7. Điều khoản sử dụng</h3>
+      <ul>
+        <li>Kết quả chỉ để tham khảo. Không có trong danh sách không có nghĩa là an toàn tuyệt đối. Bạn tự chịu trách nhiệm về quyết định của mình.</li>
+        <li>Chỉ gửi báo cáo <b>trung thực</b>, theo những gì chính bạn đã gặp. Nghiêm cấm báo cáo sai sự thật, trả đũa, xúc phạm hoặc quấy rối người khác.</li>
+        <li>Không sao chép, bán hoặc khai thác hàng loạt dữ liệu của trang.</li>
+        <li>Người gửi báo cáo sai sự thật tự chịu trách nhiệm trước pháp luật về nội dung mình gửi.</li>
+        <li>Chúng tôi có quyền từ chối, chỉnh sửa hoặc xóa báo cáo, và có thể thay đổi nội dung này. Phiên bản mới nhất luôn nằm trên trang này.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>8. Quảng cáo</h3>
+      <p>Hiện tại ứng dụng không hiển thị quảng cáo. Nếu sau này có, chúng tôi sẽ cập nhật mục này.</p>
+    </div>
+    <p class="note"><a href="#home">← Về trang chủ</a></p>
   </section>
 </main>
 
@@ -245,7 +312,7 @@ const TEXT = {
     label:"Số điện thoại khách", ph:"09xx xxx xxx", type:"tel", im:"tel",
     bannerTitle:"Chuyến xe an toàn, tiền về trọn vẹn",
     banner:"Kiểm tra số khách trước khi nhận chuyến",
-    rsum:"Báo cáo số nghi lừa đảo", rlbl:"Số điện thoại",
+    rsum:"Báo cáo số có vấn đề", rlbl:"Số điện thoại",
     rph:"Ví dụ: đặt cuốc rồi bắt chuyển tiền cọc trước",
     note:"Kết quả chỉ mang tính tham khảo, dựa trên báo cáo của tài xế. Không có trong danh sách không có nghĩa là an toàn tuyệt đối.",
     hitNote:"Có tài xế đã báo cáo số này.",
@@ -390,15 +457,16 @@ function check(){
   if (!db){ show("warn","Đang tải dữ liệu","Vui lòng chờ vài giây rồi bấm kiểm tra lại."); return; }
   const hit = db.get(key);
   if (!hit){
-    if (mode === "driver") show("ok","Chưa có báo cáo","Số này chưa có trong danh sách nghi lừa đảo."," Vẫn nên cẩn thận nếu khách yêu cầu chuyển tiền trước.");
-    else show("ok","Chưa có báo cáo","Thông tin này chưa có trong danh sách.","Vẫn nên đối chiếu tên, ảnh và biển số tài xế trên ứng dụng gọi xe trước khi lên xe." + (what?"<br>"+what:""));
+    if (mode === "driver") show("ok","Chưa có báo cáo","Chưa có báo cáo nào về số này trong danh sách.","Vẫn nên cẩn thận nếu khách yêu cầu chuyển tiền trước.");
+    else show("ok","Chưa có báo cáo","Chưa có báo cáo nào về thông tin này trong danh sách.","Vẫn nên đối chiếu tên, ảnh và biển số tài xế trên ứng dụng gọi xe trước khi lên xe." + (what?"<br>"+what:""));
     return;
   }
-  const extra = [hit.count?`${hit.count} lượt báo cáo`:"", what].filter(Boolean).join(" · ");
-  const note = hit.note ? esc(hit.note) : TEXT[mode].hitNote;
-  if (hit.level.startsWith("cao")) show("bad","NGUY CƠ CAO",note,extra);
-  else if (hit.level.startsWith("trung")) show("warn","CẨN THẬN",note,extra);
-  else show("warn","Có báo cáo nhẹ",note,extra);
+  const extra = [hit.count?`${hit.count} lượt báo cáo`:"", what].filter(Boolean).join(" · ")
+    + "<br>Thông tin từ người dùng, chưa được kiểm chứng độc lập.";
+  const note = "Báo cáo từ người dùng: " + (hit.note ? esc(hit.note) : TEXT[mode].hitNote);
+  if (hit.level.startsWith("cao")) show("bad","CẢNH BÁO CAO",note,extra);
+  else if (hit.level.startsWith("trung")) show("warn","CẦN THẬN TRỌNG",note,extra);
+  else show("warn","Có báo cáo",note,extra);
 }
 $("btn").addEventListener("click",check);
 $("phone").addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
@@ -488,7 +556,7 @@ function renderContact(){
 }
 function route(){
   const v = (location.hash||"#home").slice(1);
-  const name = ["home","app","contact"].includes(v) ? v : "home";
+  const name = ["home","app","contact","policy"].includes(v) ? v : "home";
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+name));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.v===name));
   window.scrollTo(0,0);
