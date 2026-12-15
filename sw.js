@@ -1,4 +1,4 @@
-const CACHE = "cuoc-an-toan-v8";
+const CACHE = "cuoc-an-toan-v10";
 const CORE = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
